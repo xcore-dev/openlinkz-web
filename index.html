@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenLinkz</title>
+<meta name="description" content="Proyecto de preservación hecho por fans: cliente de escritorio y servidor propio para Digimon Links.">
+<style>
+:root{--navy:#0a1550;--ink:#0d1236;--sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--mono:ui-monospace,Consolas,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px;scroll-padding-bottom:96px}
+body{font:400 1rem/1.55 var(--sans);color:#fff;background:#020824;padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ linear-gradient(#020824 0,rgba(2,8,36,0) 45%),
+ repeating-linear-gradient(0deg,rgba(60,140,255,.16) 0 1px,transparent 1px 34px),
+ repeating-linear-gradient(90deg,rgba(60,140,255,.16) 0 1px,transparent 1px 58px),
+ radial-gradient(120% 70% at 50% 100%,#1244c9 0,#06196b 45%,#020824 100%)}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.wrap{width:min(960px,100% - 1.5rem);margin-inline:auto}
+/* barra superior */
+.top{position:sticky;top:0;z-index:5;height:62px;background:linear-gradient(#fff,#d9dce6 55%,#b9bdcb 78%,#8e93a5);border-bottom:3px solid #3a3f55;box-shadow:0 4px 14px #0008}
+.top::before{content:"";position:absolute;left:0;right:0;top:19px;height:16px;border-block:1px solid #8b90a2;box-shadow:inset 0 1px #fff,0 1px #fff}
+.top .wrap{position:relative;height:100%;display:flex;align-items:center;gap:.75rem}
+.round{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:900;font-size:1.25rem;color:#fff;border:3px solid #fff;box-shadow:0 0 0 1px #777d92,0 3px 5px #0006}
+.round svg{width:20px;height:20px}
+.back{background:radial-gradient(circle at 50% 30%,#f4f5f9,#a9aebd);color:#fff}
+.help{background:radial-gradient(circle at 50% 30%,#ff6a6a,#a70d1c)}
+.go{background:radial-gradient(circle at 50% 30%,#4f8bff,#0b2a94)}
+.title{flex:1;max-width:430px;margin-inline:auto;text-align:center;font-size:1.05rem;font-weight:700;padding:.3rem 1rem;background:linear-gradient(#1c2f86,#06104a);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+/* portada */
+.hero{position:relative;text-align:center;padding:2.6rem 0 1.4rem;overflow:hidden}
+.hud{position:absolute;width:560px;left:50%;top:50%;margin:-280px 0 0 -280px;opacity:.28;animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero>.wrap{position:relative}
+h1{font-size:clamp(3.2rem,13vw,7rem);line-height:1;font-weight:900;font-style:italic;letter-spacing:-.02em;color:#fff;-webkit-text-stroke:10px #0a1f7a;paint-order:stroke fill;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 18px #2fa8ff) drop-shadow(0 7px 0 #000a)}
+h1 b{color:#6fe0ff}
+.ribbon{display:inline-block;margin-top:1rem;padding:.45rem 2rem;font-weight:700;background:linear-gradient(90deg,transparent,#0b36b8 14%,#0b36b8 86%,transparent);border-block:2px solid #6fe0ff}
+.lead{max-width:40ch;margin:1rem auto 0;font-size:1.1rem}
+/* menú de iconos */
+.home,.dock{display:flex;justify-content:center}
+.home{flex-wrap:wrap;gap:1.1rem;margin-top:1.8rem}
+.home a,.dock a{display:flex;flex-direction:column;align-items:center;gap:.3rem;text-decoration:none;font-weight:700;text-shadow:0 1px 2px #000,0 0 3px #000}
+.tile{display:grid;place-items:center;border-radius:22%;background:linear-gradient(#fff,#dfe1e8 70%,#c4c7d3);border:2px solid #fff;box-shadow:0 4px 0 #33374a,0 8px 14px #0007;transition:transform .12s ease,filter .12s ease}
+.home .tile{width:84px;height:84px}.home svg{width:58px;height:58px}
+a:hover .tile{transform:translateY(-3px);filter:brightness(1.06) drop-shadow(0 0 8px #6fe0ff)}
+a:active .tile{transform:translateY(2px)}
+.dock{position:fixed;inset:auto 0 0 0;z-index:5;gap:clamp(.6rem,4vw,2.6rem);padding:.45rem .5rem .5rem;background:linear-gradient(#2a3150,#0b0f22);border-top:3px solid #c9cddb;font-size:.74rem}
+.dock .tile{width:48px;height:48px;box-shadow:0 3px 0 #33374a}.dock svg{width:33px;height:33px}
+/* paneles */
+section{padding:1.6rem 0}
+.panel{background:linear-gradient(#fbfcfe,#d5d8e3);border-radius:14px;padding:8px;box-shadow:0 0 0 1px #6e7389,0 14px 30px #0009}
+.cap{display:flex;justify-content:center;padding:.15rem 0 .55rem}
+.cap h2{min-width:min(420px,88%);text-align:center;color:#fff;font-size:1.15rem;padding:.25rem 1.6rem;background:linear-gradient(#1c2f86,#06104a);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+.screen{border-radius:8px;padding:clamp(1rem,3vw,1.8rem);background:radial-gradient(#ffffff14 1px,transparent 1.6px) 0 0/9px 9px,linear-gradient(#0c63c9,#073c94)}
+.screen.dark{background:radial-gradient(#ffffff14 1px,transparent 1.6px) 0 0/9px 9px,linear-gradient(#1d2766,#0b1040)}
+.screen.light{color:var(--ink);background:linear-gradient(#7480a614 1px,transparent 1px) 0 0/100% 14px,linear-gradient(90deg,#7480a614 1px,transparent 1px) 0 0/14px 100%,#fff}
+h3{font-size:1.2rem}
+.list{list-style:none;margin-top:.9rem;display:grid;gap:.6rem}
+.list li{display:grid;grid-template-columns:7.5rem 1fr auto;gap:1rem;align-items:center;padding:.7rem 1rem;color:var(--ink);background:linear-gradient(#fff,#e4e7f1);border:2px solid #fff;border-radius:10px;box-shadow:0 0 0 2px #0a1550,inset 8px 0 0 #1f7fe0;padding-left:1.5rem}
+.list p{font-size:.92rem;color:#353c63}
+.pill{display:inline-block;min-width:9.5rem;text-align:center;font-weight:800;color:#fff;text-decoration:none;padding:.5rem 1.2rem;border-radius:999px;border:3px solid #fff;box-shadow:0 0 0 1px #6e7389,0 3px 6px #0006;text-shadow:0 1px 2px #000a}
+.green{background:linear-gradient(#6fe86a,#1fa32c 48%,#0b7a1d 52%,#14942a)}
+.red{background:linear-gradient(#ff6b66,#d4121f 48%,#9d0712 52%,#b80d19)}
+.gray{background:linear-gradient(#8d8f97,#4a4c55 48%,#2b2d34 52%,#3a3c44)}
+a.pill:hover{filter:brightness(1.12)}a.pill:active{transform:translateY(1px)}
+.note{font-size:.95rem}
+code{font-family:var(--mono);font-size:.86em}
+details{margin-top:1rem}summary{cursor:pointer;font-weight:700}
+pre{margin-top:.6rem;padding:.8rem;border-radius:8px;background:#020824;overflow-x:auto;font:.75rem/1.8 var(--mono)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.cards h3{padding:0 0 .2rem .2rem;border-bottom:2px solid #1f4fbf;position:relative;font-size:1.05rem}
+.cards h3::before{content:"";position:absolute;left:0;bottom:-2px;width:2px;height:12px;background:#1f4fbf;transform:skewX(-28deg)}
+.cards p{margin-top:.5rem;color:#2f3658}
+footer{text-align:center;padding:1rem;color:#b9c8ff;font-size:.85rem}
+@media(max-width:640px){.list li{grid-template-columns:1fr;gap:.35rem}.pill{justify-self:start}.cards{grid-template-columns:1fr}.home{flex-wrap:nowrap;gap:.35rem;font-size:.78rem}.home .tile{width:56px;height:56px}.home svg{width:40px;height:40px}.home a{flex:1;min-width:0}.dock a{flex:1;min-width:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hud{animation:none}.tile{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="round back" href="#inicio" aria-label="Volver arriba">&#10094;</a>
+ <span class="title">OpenLinkz</span>
+ <a class="round help" href="#aviso" aria-label="Aviso">?</a>
+ <a class="round go" href="#inicio" aria-label="Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 3l10 9h-3v9h-5v-6h-4v6H5v-9z" fill="#fff"/></svg></a>
+</div></header>
+<main>
+<div class="hero" id="inicio"><svg class="hud" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#7fd4ff"><circle cx="100" cy="100" r="94" stroke-width="7" stroke-dasharray="3 3 9 3 2 4 14 5"/><circle cx="100" cy="100" r="76" stroke-width="1.5"/><circle cx="100" cy="100" r="58" stroke-width="9" stroke-dasharray="70 22"/><circle cx="100" cy="100" r="40" stroke-width="1"/></g></svg><div class="wrap">
+ <h1>Open<b>Linkz</b></h1>
+ <p class="ribbon">Versión 0.1.0 preview</p>
+ <p class="lead">Un proyecto de fans para que Digimon Links vuelva a funcionar: cliente de escritorio y servidor propio.</p>
+ <nav class="home" aria-label="Menú principal"><a href="#inicio"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#6b7287" stroke="#10131f" stroke-width="2"><rect x="8" y="8" width="10" height="10" rx="1"/><rect x="19" y="8" width="10" height="10" rx="1"/><rect x="30" y="8" width="10" height="10" rx="1"/><rect x="8" y="19" width="10" height="10" rx="1"/><rect x="19" y="19" width="10" height="10" rx="1"/><rect x="30" y="19" width="10" height="10" rx="1"/><rect x="8" y="30" width="10" height="10" rx="1"/><rect x="19" y="30" width="10" height="10" rx="1"/><rect x="30" y="30" width="10" height="10" rx="1"/></g></svg></span><span>Inicio</span></a><a href="#descargas"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6h14v17h9L24 40 8 23h9z" fill="#22b14c" stroke="#10131f" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 43h30" stroke="#10131f" stroke-width="4" stroke-linecap="round"/></svg></span><span>Clientes</span></a><a href="#proyecto"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19l22-10v28L6 29z" fill="#ffb81c" stroke="#10131f" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 30l3 11h7l-4-10M33 15l8-5M34 23h10M33 31l8 5" fill="none" stroke="#10131f" stroke-width="3" stroke-linecap="round"/></svg></span><span>Proyecto</span></a><a href="#servidor"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#3aa0ff" stroke="#10131f" stroke-width="2.5"><rect x="7" y="7" width="34" height="14" rx="4"/><rect x="7" y="27" width="34" height="14" rx="4"/></g><g fill="#fff"><circle cx="15" cy="14" r="2.6"/><circle cx="15" cy="34" r="2.6"/><path d="M24 13h11v2.5H24zM24 33h11v2.5H24z"/></g></svg></span><span>Servidor</span></a><a href="#aviso"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#e0303c" stroke="#10131f" stroke-width="2.5"/><path d="M18 18c1-9 14-8 13 0-1 5-7 4-7 11" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="36" r="3" fill="#fff"/></svg></span><span>Aviso</span></a></nav>
+</div></div>
+<section id="descargas"><div class="wrap panel">
+ <div class="cap"><h2>Clientes</h2></div>
+ <div class="screen">
+  <p class="note">Las descargas son de acceso privado: inicia sesión en GitHub con una cuenta invitada al repositorio. Sin esa invitación, GitHub muestra un error 404.</p>
+  <ul class="list"><li><h3>Windows</h3><p>64 bits · ZIP de 91 MB</p><a class="pill green" href="https://github.com/xcore-dev/OpenLinkz/releases/download/v0.1.0-preview/OpenLinkz-windows-x64.zip">Descargar</a></li><li><h3>macOS</h3><p>Intel y Apple Silicon · TAR.GZ de 103 MB · sin probar en un Mac real</p><a class="pill green" href="https://github.com/xcore-dev/OpenLinkz/releases/download/v0.1.0-preview/OpenLinkz-macos-universal.tar.gz">Descargar</a></li><li><h3>Linux</h3><p>x86_64 · TAR.GZ de 89 MB · sin probar en un equipo real</p><a class="pill green" href="https://github.com/xcore-dev/OpenLinkz/releases/download/v0.1.0-preview/OpenLinkz-linux-x86_64.tar.gz">Descargar</a></li><li><h3>Android</h3><p>Todavía no hay compilación.</p><span class="pill gray">Pendiente</span></li><li><h3>PS Vita</h3><p>Sin fecha.</p><span class="pill red">TBH</span></li></ul>
+  <details><summary>Sumas SHA-256 para comprobar la descarga</summary><pre>7c6363b9829f9cd0d682cad4adc18daaf5fb1bee922e618b8bbb68383c60348a  OpenLinkz-windows-x64.zip
+2102b5b16b5f947e8e5d3ea85eabb0294b9f0f7515fbf6b368188585006e568a  OpenLinkz-macos-universal.tar.gz
+de3588375f3b243f4f0aa85dc97a502fe38464496aa37b6dbed19c2091649321  OpenLinkz-linux-x86_64.tar.gz</pre></details>
+ </div>
+</div></section>
+<section id="proyecto"><div class="wrap panel">
+ <div class="cap"><h2>Proyecto</h2></div>
+ <div class="screen light"><div class="cards">
+  <div><h3>Cliente para ordenador</h3><p>El juego móvil reconstruido para escritorio: ratón, rueda y teclado hacen de pantalla táctil.</p></div>
+  <div><h3>Varios servidores</h3><p>Al arrancar eliges a cuál conectarte. Cada servidor guarda su propia cuenta.</p></div>
+  <div><h3>Servidor propio</h3><p>Escrito en Python. Se puede ejecutar en Windows y trae scripts para macOS y Linux.</p></div>
+  <div><h3>Panel de administración</h3><p>Calendario de eventos, campañas, regalos y recompensas. Privado y protegido con clave; no se expone en el puerto público del juego.</p></div>
+ </div></div>
+</div></section>
+<section id="servidor"><div class="wrap panel">
+ <div class="cap"><h2>Servidor</h2></div>
+ <div class="screen dark"><p>Para jugar hace falta un servidor además del cliente. Su código está en la carpeta <code>server/</code> del mismo repositorio privado, con sus instrucciones.</p></div>
+</div></section>
+<section id="aviso"><div class="wrap panel">
+ <div class="cap"><h2>Aviso</h2></div>
+ <div class="screen dark"><p>OpenLinkz es un proyecto no comercial hecho por fans. No está afiliado, patrocinado ni aprobado por Bandai Namco Entertainment ni por los titulares de Digimon. Digimon y Digimon Links son marcas de sus respectivos propietarios.</p><p style="margin-top:.7rem">Esta página no contiene imágenes, sonidos ni otros materiales del juego.</p></div>
+</div></section>
+</main>
+<footer>OpenLinkz · 2026</footer>
+<nav class="dock" aria-label="Menú inferior"><a href="#inicio"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#6b7287" stroke="#10131f" stroke-width="2"><rect x="8" y="8" width="10" height="10" rx="1"/><rect x="19" y="8" width="10" height="10" rx="1"/><rect x="30" y="8" width="10" height="10" rx="1"/><rect x="8" y="19" width="10" height="10" rx="1"/><rect x="19" y="19" width="10" height="10" rx="1"/><rect x="30" y="19" width="10" height="10" rx="1"/><rect x="8" y="30" width="10" height="10" rx="1"/><rect x="19" y="30" width="10" height="10" rx="1"/><rect x="30" y="30" width="10" height="10" rx="1"/></g></svg></span><span>Inicio</span></a><a href="#descargas"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6h14v17h9L24 40 8 23h9z" fill="#22b14c" stroke="#10131f" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 43h30" stroke="#10131f" stroke-width="4" stroke-linecap="round"/></svg></span><span>Clientes</span></a><a href="#proyecto"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19l22-10v28L6 29z" fill="#ffb81c" stroke="#10131f" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 30l3 11h7l-4-10M33 15l8-5M34 23h10M33 31l8 5" fill="none" stroke="#10131f" stroke-width="3" stroke-linecap="round"/></svg></span><span>Proyecto</span></a><a href="#servidor"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#3aa0ff" stroke="#10131f" stroke-width="2.5"><rect x="7" y="7" width="34" height="14" rx="4"/><rect x="7" y="27" width="34" height="14" rx="4"/></g><g fill="#fff"><circle cx="15" cy="14" r="2.6"/><circle cx="15" cy="34" r="2.6"/><path d="M24 13h11v2.5H24zM24 33h11v2.5H24z"/></g></svg></span><span>Servidor</span></a><a href="#aviso"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#e0303c" stroke="#10131f" stroke-width="2.5"/><path d="M18 18c1-9 14-8 13 0-1 5-7 4-7 11" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="36" r="3" fill="#fff"/></svg></span><span>Aviso</span></a></nav>
+</body>
+</html>
