@@ -112,6 +112,17 @@ de3588375f3b243f4f0aa85dc97a502fe38464496aa37b6dbed19c2091649321  OpenLinkz-linu
     <li><strong>Linux:</strong> <span data-i18n="install.linux">da permiso de ejecución a</span> <code>DigimonLinks.x86_64</code>.</li>
    </ol>
    <p><span data-i18n="install.default">Los clientes arrancan apuntando a</span> <code>http://127.0.0.1:8080</code><span data-i18n="install.selector">; el selector de servidores permite cambiarlo.</span></p>
+   <div class="install" id="conectar">
+    <h3 data-i18n="connect.title">Conectar al servidor OpenLinkz</h3>
+    <p data-i18n="connect.address">URL base del servidor del juego (no es una página de inicio de sesión web):</p>
+    <p><a href="https://openlinkz-api.go.altare.global"><code>https://openlinkz-api.go.altare.global</code></a></p>
+    <ol>
+     <li data-i18n="connect.open">Al iniciar el cliente, abre el selector de servidores y pulsa «Añadir».</li>
+     <li data-i18n="connect.name">En «Nombre», escribe OpenLinkz.</li>
+     <li data-i18n="connect.url">En «URL base», pega la dirección anterior completa, con https://. Deja vacías las opciones avanzadas.</li>
+     <li data-i18n="connect.save">Pulsa «Guardar» y después «Entrar» o «Seleccionar». No necesitas introducir los puertos de sockets manualmente.</li>
+    </ol>
+   </div>
    <p data-i18n="install.existing">Si vas a jugar en un servidor ya existente, elige en el selector la dirección que te facilite su operador. La dirección 127.0.0.1 es únicamente para un servidor en tu propio equipo.</p>
    <p class="note" data-i18n="install.status">Las versiones de macOS y Linux no se han probado en hardware real. Android y PS Vita todavía no están disponibles.</p>
    <p><a href="https://github.com/xcore-dev/OpenLinkz/releases/tag/v0.1.0-preview" data-i18n="install.release">Notas de la versión (acceso privado)</a></p>
@@ -215,7 +226,13 @@ const translations = {
     "server.setup.recorded": "Respuestas grabadas",
     "server.setup.assets": "Recursos del juego",
     "server.setup.catalog": "Catálogo de APIs",
-    "server.setup.network": "Para alojarlo en internet, usa un proxy con TLS, configura DIGI_OAUTH=enforce y bloquea las rutas de administración del puerto público del juego. Consulta la guía completa para configurar datos, eventos y variables de entorno."
+    "server.setup.network": "Para alojarlo en internet, usa un proxy con TLS, configura DIGI_OAUTH=enforce y bloquea las rutas de administración del puerto público del juego. Consulta la guía completa para configurar datos, eventos y variables de entorno.",
+    "connect.title": "Conectar al servidor OpenLinkz",
+    "connect.address": "URL base del servidor del juego (no es una página de inicio de sesión web):",
+    "connect.open": "Al iniciar el cliente, abre el selector de servidores y pulsa «Añadir».",
+    "connect.name": "En «Nombre», escribe OpenLinkz.",
+    "connect.url": "En «URL base», pega la dirección anterior completa, con https://. Deja vacías las opciones avanzadas.",
+    "connect.save": "Pulsa «Guardar» y después «Entrar» o «Seleccionar». No necesitas introducir los puertos de sockets manualmente."
   },
   "en": {
     "description": "A fan-made preservation project: a desktop client and independent server for Digimon Links.",
@@ -272,7 +289,13 @@ const translations = {
     "server.setup.recorded": "Recorded responses",
     "server.setup.assets": "Game resources",
     "server.setup.catalog": "API catalog",
-    "server.setup.network": "For internet hosting, use a TLS proxy, set DIGI_OAUTH=enforce, and block administration routes on the game's public port. See the full guide for data, event and environment variable configuration."
+    "server.setup.network": "For internet hosting, use a TLS proxy, set DIGI_OAUTH=enforce, and block administration routes on the game's public port. See the full guide for data, event and environment variable configuration.",
+    "connect.title": "Connect to the OpenLinkz server",
+    "connect.address": "Game server base URL (not a web sign-in page):",
+    "connect.open": "When starting the client, open the server selector and select «Añadir» (Add).",
+    "connect.name": "In «Nombre» (Name), enter OpenLinkz.",
+    "connect.url": "In «URL base» (Base URL), paste the full address above, including https://. Leave advanced options blank.",
+    "connect.save": "Select «Guardar» (Save), then «Entrar» (Join) or «Seleccionar» (Select). You do not need to enter socket ports manually."
   },
   "pt": {
     "description": "Projeto de preservação criado por fãs: cliente para computador e servidor próprio para Digimon Links.",
@@ -329,7 +352,13 @@ const translations = {
     "server.setup.recorded": "Respostas registadas",
     "server.setup.assets": "Recursos do jogo",
     "server.setup.catalog": "Catálogo de APIs",
-    "server.setup.network": "Para alojar o servidor na Internet, utiliza um proxy com TLS, configura DIGI_OAUTH=enforce e bloqueia as rotas de administração na porta pública do jogo. Consulta o guia completo para configurar dados, eventos e variáveis de ambiente."
+    "server.setup.network": "Para alojar o servidor na Internet, utiliza um proxy com TLS, configura DIGI_OAUTH=enforce e bloqueia as rotas de administração na porta pública do jogo. Consulta o guia completo para configurar dados, eventos e variáveis de ambiente.",
+    "connect.title": "Ligar ao servidor OpenLinkz",
+    "connect.address": "URL base do servidor do jogo (não é uma página de início de sessão na web):",
+    "connect.open": "Ao iniciar o cliente, abre o seletor de servidores e seleciona «Añadir» (Adicionar).",
+    "connect.name": "Em «Nombre» (Nome), escreve OpenLinkz.",
+    "connect.url": "Em «URL base», cola o endereço completo acima, incluindo https://. Deixa as opções avançadas em branco.",
+    "connect.save": "Seleciona «Guardar» e depois «Entrar» ou «Seleccionar» (Selecionar). Não precisas de introduzir manualmente as portas dos sockets."
   }
 };
 const language = document.getElementById("language");
