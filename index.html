@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenLinkz</title>
-<meta name="description" content="Proyecto de preservación hecho por fans: cliente de escritorio y servidor propio para Digimon Links.">
+<meta name="description" data-i18n-meta="description" content="Proyecto de preservación hecho por fans: cliente de escritorio y servidor propio para Digimon Links.">
 <style>
 :root{--navy:#0a1550;--ink:#0d1236;--sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--mono:ui-monospace,Consolas,Menlo,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,6 +27,7 @@ a{color:inherit}
 .back{background:radial-gradient(circle at 50% 30%,#f4f5f9,#a9aebd);color:#fff}
 .help{background:radial-gradient(circle at 50% 30%,#ff6a6a,#a70d1c)}
 .go{background:radial-gradient(circle at 50% 30%,#4f8bff,#0b2a94)}
+.lang-picker{flex:none;color:#0d1236;background:#fff;border:1px solid #6e7389;border-radius:6px;padding:.3rem .35rem;font:700 .8rem var(--sans);max-width:4rem}
 .title{flex:1;max-width:430px;margin-inline:auto;text-align:center;font-size:1.05rem;font-weight:700;padding:.3rem 1rem;background:linear-gradient(#1c2f86,#06104a);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
 /* portada */
 .hero{position:relative;text-align:center;padding:2.6rem 0 1.4rem;overflow:hidden}
@@ -72,6 +73,8 @@ pre{margin-top:.6rem;padding:.8rem;border-radius:8px;background:#020824;overflow
 .cards h3{padding:0 0 .2rem .2rem;border-bottom:2px solid #1f4fbf;position:relative;font-size:1.05rem}
 .cards h3::before{content:"";position:absolute;left:0;bottom:-2px;width:2px;height:12px;background:#1f4fbf;transform:skewX(-28deg)}
 .cards p{margin-top:.5rem;color:#2f3658}
+.install{margin-top:1.2rem;padding-top:1rem;border-top:1px solid #ffffff66}.install ol{margin:.5rem 0 .7rem;padding-left:1.3rem}.install li{margin:.45rem 0}.install code{overflow-wrap:anywhere}.install a{color:#ffe27a;font-weight:700}
+@media(max-width:400px){.top .wrap{gap:.35rem}.top .round{width:34px;height:34px}.title{font-size:.84rem;padding:.3rem .6rem}.lang-picker{padding:.25rem .25rem}}
 footer{text-align:center;padding:1rem;color:#b9c8ff;font-size:.85rem}
 @media(max-width:640px){.list li{grid-template-columns:1fr;gap:.35rem}.pill{justify-self:start}.cards{grid-template-columns:1fr}.home{flex-wrap:nowrap;gap:.35rem;font-size:.78rem}.home .tile{width:56px;height:56px}.home svg{width:40px;height:40px}.home a{flex:1;min-width:0}.dock a{flex:1;min-width:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hud{animation:none}.tile{transition:none}}
@@ -79,47 +82,277 @@ footer{text-align:center;padding:1rem;color:#b9c8ff;font-size:.85rem}
 </head>
 <body>
 <header class="top"><div class="wrap">
- <a class="round back" href="#inicio" aria-label="Volver arriba">&#10094;</a>
+ <a class="round back" href="#inicio" aria-label="Volver arriba" data-i18n-aria="back">&#10094;</a>
  <span class="title">OpenLinkz</span>
- <a class="round help" href="#aviso" aria-label="Aviso">?</a>
- <a class="round go" href="#inicio" aria-label="Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 3l10 9h-3v9h-5v-6h-4v6H5v-9z" fill="#fff"/></svg></a>
+ <select class="lang-picker" id="language" aria-label="Idioma" data-i18n-aria="language"><option value="es" lang="es">ES</option><option value="en" lang="en">EN</option><option value="pt" lang="pt-PT">PT</option></select>
+ <a class="round help" href="#aviso" aria-label="Aviso" data-i18n-aria="notice">?</a>
+ <a class="round go" href="#inicio" aria-label="Inicio" data-i18n-aria="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12L12 3l10 9h-3v9h-5v-6h-4v6H5v-9z" fill="#fff"/></svg></a>
 </div></header>
 <main>
 <div class="hero" id="inicio"><svg class="hud" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#7fd4ff"><circle cx="100" cy="100" r="94" stroke-width="7" stroke-dasharray="3 3 9 3 2 4 14 5"/><circle cx="100" cy="100" r="76" stroke-width="1.5"/><circle cx="100" cy="100" r="58" stroke-width="9" stroke-dasharray="70 22"/><circle cx="100" cy="100" r="40" stroke-width="1"/></g></svg><div class="wrap">
  <h1>Open<b>Linkz</b></h1>
- <p class="ribbon">Versión 0.1.0 preview</p>
- <p class="lead">Un proyecto de fans para que Digimon Links vuelva a funcionar: cliente de escritorio y servidor propio.</p>
- <nav class="home" aria-label="Menú principal"><a href="#inicio"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#6b7287" stroke="#10131f" stroke-width="2"><rect x="8" y="8" width="10" height="10" rx="1"/><rect x="19" y="8" width="10" height="10" rx="1"/><rect x="30" y="8" width="10" height="10" rx="1"/><rect x="8" y="19" width="10" height="10" rx="1"/><rect x="19" y="19" width="10" height="10" rx="1"/><rect x="30" y="19" width="10" height="10" rx="1"/><rect x="8" y="30" width="10" height="10" rx="1"/><rect x="19" y="30" width="10" height="10" rx="1"/><rect x="30" y="30" width="10" height="10" rx="1"/></g></svg></span><span>Inicio</span></a><a href="#descargas"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6h14v17h9L24 40 8 23h9z" fill="#22b14c" stroke="#10131f" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 43h30" stroke="#10131f" stroke-width="4" stroke-linecap="round"/></svg></span><span>Clientes</span></a><a href="#proyecto"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19l22-10v28L6 29z" fill="#ffb81c" stroke="#10131f" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 30l3 11h7l-4-10M33 15l8-5M34 23h10M33 31l8 5" fill="none" stroke="#10131f" stroke-width="3" stroke-linecap="round"/></svg></span><span>Proyecto</span></a><a href="#servidor"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#3aa0ff" stroke="#10131f" stroke-width="2.5"><rect x="7" y="7" width="34" height="14" rx="4"/><rect x="7" y="27" width="34" height="14" rx="4"/></g><g fill="#fff"><circle cx="15" cy="14" r="2.6"/><circle cx="15" cy="34" r="2.6"/><path d="M24 13h11v2.5H24zM24 33h11v2.5H24z"/></g></svg></span><span>Servidor</span></a><a href="#aviso"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#e0303c" stroke="#10131f" stroke-width="2.5"/><path d="M18 18c1-9 14-8 13 0-1 5-7 4-7 11" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="36" r="3" fill="#fff"/></svg></span><span>Aviso</span></a></nav>
+ <p class="ribbon" data-i18n="preview">Versión 0.1.0 preview</p>
+ <p class="lead" data-i18n="lead">Un proyecto de fans para que Digimon Links vuelva a funcionar: cliente de escritorio y servidor propio.</p>
+ <nav class="home" aria-label="Menú principal" data-i18n-aria="menu"><a href="#inicio"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#6b7287" stroke="#10131f" stroke-width="2"><rect x="8" y="8" width="10" height="10" rx="1"/><rect x="19" y="8" width="10" height="10" rx="1"/><rect x="30" y="8" width="10" height="10" rx="1"/><rect x="8" y="19" width="10" height="10" rx="1"/><rect x="19" y="19" width="10" height="10" rx="1"/><rect x="30" y="19" width="10" height="10" rx="1"/><rect x="8" y="30" width="10" height="10" rx="1"/><rect x="19" y="30" width="10" height="10" rx="1"/><rect x="30" y="30" width="10" height="10" rx="1"/></g></svg></span><span data-i18n="home">Inicio</span></a><a href="#descargas"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6h14v17h9L24 40 8 23h9z" fill="#22b14c" stroke="#10131f" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 43h30" stroke="#10131f" stroke-width="4" stroke-linecap="round"/></svg></span><span data-i18n="clients">Clientes</span></a><a href="#proyecto"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19l22-10v28L6 29z" fill="#ffb81c" stroke="#10131f" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 30l3 11h7l-4-10M33 15l8-5M34 23h10M33 31l8 5" fill="none" stroke="#10131f" stroke-width="3" stroke-linecap="round"/></svg></span><span data-i18n="project">Proyecto</span></a><a href="#servidor"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#3aa0ff" stroke="#10131f" stroke-width="2.5"><rect x="7" y="7" width="34" height="14" rx="4"/><rect x="7" y="27" width="34" height="14" rx="4"/></g><g fill="#fff"><circle cx="15" cy="14" r="2.6"/><circle cx="15" cy="34" r="2.6"/><path d="M24 13h11v2.5H24zM24 33h11v2.5H24z"/></g></svg></span><span data-i18n="server">Servidor</span></a><a href="#aviso"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#e0303c" stroke="#10131f" stroke-width="2.5"/><path d="M18 18c1-9 14-8 13 0-1 5-7 4-7 11" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="36" r="3" fill="#fff"/></svg></span><span data-i18n="notice">Aviso</span></a></nav>
 </div></div>
 <section id="descargas"><div class="wrap panel">
- <div class="cap"><h2>Clientes</h2></div>
+ <div class="cap"><h2 data-i18n="clients">Clientes</h2></div>
  <div class="screen">
-  <p class="note">Las descargas son de acceso privado: inicia sesión en GitHub con una cuenta invitada al repositorio. Sin esa invitación, GitHub muestra un error 404.</p>
-  <ul class="list"><li><h3>Windows</h3><p>64 bits · ZIP de 91 MB</p><a class="pill green" href="https://github.com/xcore-dev/OpenLinkz/releases/download/v0.1.0-preview/OpenLinkz-windows-x64.zip">Descargar</a></li><li><h3>macOS</h3><p>Intel y Apple Silicon · TAR.GZ de 103 MB · sin probar en un Mac real</p><a class="pill green" href="https://github.com/xcore-dev/OpenLinkz/releases/download/v0.1.0-preview/OpenLinkz-macos-universal.tar.gz">Descargar</a></li><li><h3>Linux</h3><p>x86_64 · TAR.GZ de 89 MB · sin probar en un equipo real</p><a class="pill green" href="https://github.com/xcore-dev/OpenLinkz/releases/download/v0.1.0-preview/OpenLinkz-linux-x86_64.tar.gz">Descargar</a></li><li><h3>Android</h3><p>Todavía no hay compilación.</p><span class="pill gray">Pendiente</span></li><li><h3>PS Vita</h3><p>Sin fecha.</p><span class="pill red">TBA</span></li></ul>
-  <details><summary>Sumas SHA-256 para comprobar la descarga</summary><pre>7c6363b9829f9cd0d682cad4adc18daaf5fb1bee922e618b8bbb68383c60348a  OpenLinkz-windows-x64.zip
+  <p class="note" data-i18n="private">Las descargas son de acceso privado: inicia sesión en GitHub con una cuenta invitada al repositorio. Sin esa invitación, GitHub muestra un error 404.</p>
+  <ul class="list"><li><h3>Windows</h3><p data-i18n="win">64 bits · ZIP de 91 MB</p><a class="pill green" href="https://github.com/xcore-dev/OpenLinkz/releases/download/v0.1.0-preview/OpenLinkz-windows-x64.zip" data-i18n="download">Descargar</a></li><li><h3>macOS</h3><p data-i18n="mac">Intel y Apple Silicon · TAR.GZ de 103 MB · sin probar en un Mac real</p><a class="pill green" href="https://github.com/xcore-dev/OpenLinkz/releases/download/v0.1.0-preview/OpenLinkz-macos-universal.tar.gz" data-i18n="download">Descargar</a></li><li><h3>Linux</h3><p data-i18n="linux">x86_64 · TAR.GZ de 89 MB · sin probar en un equipo real</p><a class="pill green" href="https://github.com/xcore-dev/OpenLinkz/releases/download/v0.1.0-preview/OpenLinkz-linux-x86_64.tar.gz" data-i18n="download">Descargar</a></li><li><h3>Android</h3><p data-i18n="android">Todavía no hay compilación.</p><span class="pill gray" data-i18n="pending">Pendiente</span></li><li><h3>PS Vita</h3><p data-i18n="vita">Sin fecha.</p><span class="pill red">TBA</span></li></ul>
+  <details><summary data-i18n="checksums">Sumas SHA-256 para comprobar la descarga</summary><pre>7c6363b9829f9cd0d682cad4adc18daaf5fb1bee922e618b8bbb68383c60348a  OpenLinkz-windows-x64.zip
 2102b5b16b5f947e8e5d3ea85eabb0294b9f0f7515fbf6b368188585006e568a  OpenLinkz-macos-universal.tar.gz
 de3588375f3b243f4f0aa85dc97a502fe38464496aa37b6dbed19c2091649321  OpenLinkz-linux-x86_64.tar.gz</pre></details>
+  <div class="install" id="instalacion">
+   <h3 data-i18n="install.title">Guía de instalación</h3>
+   <p data-i18n="install.intro">Descarga el archivo correspondiente a tu sistema y descomprímelo.</p>
+   <ol>
+    <li><strong>Windows:</strong> <span data-i18n="install.windows">ejecuta</span> <code>OpenLinkz/DigimonLinks.exe</code>.</li>
+    <li><strong>macOS:</strong> <span data-i18n="install.mac">ejecuta</span> <code>instalar_mac.sh</code>.</li>
+    <li><strong>Linux:</strong> <span data-i18n="install.linux">da permiso de ejecución a</span> <code>DigimonLinks.x86_64</code>.</li>
+   </ol>
+   <p><span data-i18n="install.default">Los clientes arrancan apuntando a</span> <code>http://127.0.0.1:8080</code><span data-i18n="install.selector">; el selector de servidores permite cambiarlo.</span></p>
+   <p data-i18n="install.existing">Si vas a jugar en un servidor ya existente, elige en el selector la dirección que te facilite su operador. La dirección 127.0.0.1 es únicamente para un servidor en tu propio equipo.</p>
+   <p class="note" data-i18n="install.status">Las versiones de macOS y Linux no se han probado en hardware real. Android y PS Vita todavía no están disponibles.</p>
+   <p><a href="https://github.com/xcore-dev/OpenLinkz/releases/tag/v0.1.0-preview" data-i18n="install.release">Notas de la versión (acceso privado)</a></p>
+  </div>
  </div>
 </div></section>
 <section id="proyecto"><div class="wrap panel">
- <div class="cap"><h2>Proyecto</h2></div>
+ <div class="cap"><h2 data-i18n="project">Proyecto</h2></div>
  <div class="screen light"><div class="cards">
-  <div><h3>Cliente para ordenador</h3><p>El juego móvil reconstruido para escritorio: ratón, rueda y teclado hacen de pantalla táctil.</p></div>
-  <div><h3>Varios servidores</h3><p>Al arrancar eliges a cuál conectarte. Cada servidor guarda su propia cuenta.</p></div>
-  <div><h3>Servidor propio</h3><p>Escrito en Python. Se puede ejecutar en Windows y trae scripts para macOS y Linux.</p></div>
-  <div><h3>Panel de administración</h3><p>Calendario de eventos, campañas, regalos y recompensas. Privado y protegido con clave; no se expone en el puerto público del juego.</p></div>
+  <div><h3 data-i18n="desktop.title">Cliente para ordenador</h3><p data-i18n="desktop.body">El juego móvil reconstruido para escritorio: ratón, rueda y teclado hacen de pantalla táctil.</p></div>
+  <div><h3 data-i18n="multi.title">Varios servidores</h3><p data-i18n="multi.body">Al arrancar eliges a cuál conectarte. Cada servidor guarda su propia cuenta.</p></div>
+  <div><h3 data-i18n="server.title">Servidor propio</h3><p data-i18n="server.body">Escrito en Python. Se puede ejecutar en Windows y trae scripts para macOS y Linux.</p></div>
+  <div><h3 data-i18n="panel.title">Panel de administración</h3><p data-i18n="panel.body">Calendario de eventos, campañas, regalos y recompensas. Privado y protegido con clave; no se expone en el puerto público del juego.</p></div>
  </div></div>
 </div></section>
 <section id="servidor"><div class="wrap panel">
- <div class="cap"><h2>Servidor</h2></div>
- <div class="screen dark"><p>Para jugar hace falta un servidor además del cliente. El código del servidor, del panel y de los parches del port es público, con la guía para montar el tuyo. No incluye nada del juego.</p><p><a href="https://github.com/xcore-dev/openlinkz-source" style="color:#ffe27a;font-weight:700">Ver el código en GitHub</a></p></div>
+ <div class="cap"><h2 data-i18n="server">Servidor</h2></div>
+ <div class="screen dark"><p data-i18n="server.info">Para jugar hace falta un servidor además del cliente. El código del servidor, del panel y de los parches del port es público, con la guía para montar el tuyo. No incluye nada del juego.</p><p><a href="https://github.com/xcore-dev/openlinkz-source" style="color:#ffe27a;font-weight:700" data-i18n="server.link">Ver el código en GitHub</a></p><p style="margin-top:.7rem" data-i18n="server.guide">Para montar tu propio servidor necesitas Python 3.10 o superior y los datos de tu propia copia del juego. El código por sí solo no basta para jugar.</p><details class="install"><summary data-i18n="server.setup.title">Montar un servidor propio</summary>
+<p data-i18n="server.setup.directory">Desde la carpeta server/ del repositorio de código, sigue estos pasos:</p>
+<h3>macOS / Linux</h3>
+<pre>sh setup_unix.sh
+sh run.sh start</pre>
+<h3>Windows</h3>
+<pre>python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m server</pre>
+<p data-i18n="server.setup.ports">HTTP usa el puerto 8080; los sockets de chat, multijugador y coliseo usan 8090 y 8091. El servidor puede arrancar sin datos, pero el juego no será jugable hasta que aportes los recursos necesarios.</p>
+<h3 data-i18n="server.setup.resources">Datos que debes aportar de tu copia del juego</h3>
+<ul style="padding-left:1.2rem">
+<li><span data-i18n="server.setup.keys">Claves del cliente</span>: <code>DIGI_CONSUMER_KEY</code>, <code>DIGI_CONSUMER_SECRET</code></li>
+<li><span data-i18n="server.setup.master">Tablas maestras</span>: <code>data/master/</code></li>
+<li><span data-i18n="server.setup.recorded">Respuestas grabadas</span>: <code>data/recorded/</code></li>
+<li><span data-i18n="server.setup.assets">Recursos del juego</span>: <code>data/asset/</code></li>
+<li><span data-i18n="server.setup.catalog">Catálogo de APIs</span>: <code>docs/api_catalog.json</code></li>
+</ul>
+<p data-i18n="server.setup.network">Para alojarlo en internet, usa un proxy con TLS, configura DIGI_OAUTH=enforce y bloquea las rutas de administración del puerto público del juego. Consulta la guía completa para configurar datos, eventos y variables de entorno.</p>
+</details><p><a href="https://github.com/xcore-dev/openlinkz-source/blob/main/server/README.md" style="color:#ffe27a;font-weight:700" data-i18n="server.instructions">Guía completa de instalación y configuración del servidor</a></p></div>
 </div></section>
 <section id="aviso"><div class="wrap panel">
- <div class="cap"><h2>Aviso</h2></div>
- <div class="screen dark"><p>OpenLinkz es un proyecto no comercial hecho por fans. No está afiliado, patrocinado ni aprobado por Bandai Namco Entertainment ni por los titulares de Digimon. Digimon y Digimon Links son marcas de sus respectivos propietarios.</p><p style="margin-top:.7rem">Esta página no contiene imágenes, sonidos ni otros materiales del juego.</p></div>
+ <div class="cap"><h2 data-i18n="notice">Aviso</h2></div>
+ <div class="screen dark"><p data-i18n="disclaimer">OpenLinkz es un proyecto no comercial hecho por fans. No está afiliado, patrocinado ni aprobado por Bandai Namco Entertainment ni por los titulares de Digimon. Digimon y Digimon Links son marcas de sus respectivos propietarios.</p><p style="margin-top:.7rem" data-i18n="noassets">Esta página no contiene imágenes, sonidos ni otros materiales del juego.</p></div>
 </div></section>
 </main>
 <footer>OpenLinkz · 2026</footer>
-<nav class="dock" aria-label="Menú inferior"><a href="#inicio"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#6b7287" stroke="#10131f" stroke-width="2"><rect x="8" y="8" width="10" height="10" rx="1"/><rect x="19" y="8" width="10" height="10" rx="1"/><rect x="30" y="8" width="10" height="10" rx="1"/><rect x="8" y="19" width="10" height="10" rx="1"/><rect x="19" y="19" width="10" height="10" rx="1"/><rect x="30" y="19" width="10" height="10" rx="1"/><rect x="8" y="30" width="10" height="10" rx="1"/><rect x="19" y="30" width="10" height="10" rx="1"/><rect x="30" y="30" width="10" height="10" rx="1"/></g></svg></span><span>Inicio</span></a><a href="#descargas"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6h14v17h9L24 40 8 23h9z" fill="#22b14c" stroke="#10131f" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 43h30" stroke="#10131f" stroke-width="4" stroke-linecap="round"/></svg></span><span>Clientes</span></a><a href="#proyecto"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19l22-10v28L6 29z" fill="#ffb81c" stroke="#10131f" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 30l3 11h7l-4-10M33 15l8-5M34 23h10M33 31l8 5" fill="none" stroke="#10131f" stroke-width="3" stroke-linecap="round"/></svg></span><span>Proyecto</span></a><a href="#servidor"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#3aa0ff" stroke="#10131f" stroke-width="2.5"><rect x="7" y="7" width="34" height="14" rx="4"/><rect x="7" y="27" width="34" height="14" rx="4"/></g><g fill="#fff"><circle cx="15" cy="14" r="2.6"/><circle cx="15" cy="34" r="2.6"/><path d="M24 13h11v2.5H24zM24 33h11v2.5H24z"/></g></svg></span><span>Servidor</span></a><a href="#aviso"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#e0303c" stroke="#10131f" stroke-width="2.5"/><path d="M18 18c1-9 14-8 13 0-1 5-7 4-7 11" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="36" r="3" fill="#fff"/></svg></span><span>Aviso</span></a></nav>
+<nav class="dock" aria-label="Menú inferior" data-i18n-aria="dock"><a href="#inicio"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#6b7287" stroke="#10131f" stroke-width="2"><rect x="8" y="8" width="10" height="10" rx="1"/><rect x="19" y="8" width="10" height="10" rx="1"/><rect x="30" y="8" width="10" height="10" rx="1"/><rect x="8" y="19" width="10" height="10" rx="1"/><rect x="19" y="19" width="10" height="10" rx="1"/><rect x="30" y="19" width="10" height="10" rx="1"/><rect x="8" y="30" width="10" height="10" rx="1"/><rect x="19" y="30" width="10" height="10" rx="1"/><rect x="30" y="30" width="10" height="10" rx="1"/></g></svg></span><span data-i18n="home">Inicio</span></a><a href="#descargas"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6h14v17h9L24 40 8 23h9z" fill="#22b14c" stroke="#10131f" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 43h30" stroke="#10131f" stroke-width="4" stroke-linecap="round"/></svg></span><span data-i18n="clients">Clientes</span></a><a href="#proyecto"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19l22-10v28L6 29z" fill="#ffb81c" stroke="#10131f" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 30l3 11h7l-4-10M33 15l8-5M34 23h10M33 31l8 5" fill="none" stroke="#10131f" stroke-width="3" stroke-linecap="round"/></svg></span><span data-i18n="project">Proyecto</span></a><a href="#servidor"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#3aa0ff" stroke="#10131f" stroke-width="2.5"><rect x="7" y="7" width="34" height="14" rx="4"/><rect x="7" y="27" width="34" height="14" rx="4"/></g><g fill="#fff"><circle cx="15" cy="14" r="2.6"/><circle cx="15" cy="34" r="2.6"/><path d="M24 13h11v2.5H24zM24 33h11v2.5H24z"/></g></svg></span><span data-i18n="server">Servidor</span></a><a href="#aviso"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#e0303c" stroke="#10131f" stroke-width="2.5"/><path d="M18 18c1-9 14-8 13 0-1 5-7 4-7 11" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="36" r="3" fill="#fff"/></svg></span><span data-i18n="notice">Aviso</span></a></nav>
+<script>
+"use strict";
+const translations = {
+  "es": {
+    "description": "Proyecto de preservación hecho por fans: cliente de escritorio y servidor propio para Digimon Links.",
+    "language": "Idioma",
+    "back": "Volver arriba",
+    "home": "Inicio",
+    "notice": "Aviso",
+    "menu": "Menú principal",
+    "dock": "Menú inferior",
+    "clients": "Clientes",
+    "project": "Proyecto",
+    "server": "Servidor",
+    "preview": "Versión 0.1.0 preview",
+    "lead": "Un proyecto de fans para que Digimon Links vuelva a funcionar: cliente de escritorio y servidor propio.",
+    "private": "Las descargas son de acceso privado: inicia sesión en GitHub con una cuenta invitada al repositorio. Sin esa invitación, GitHub muestra un error 404.",
+    "win": "64 bits · ZIP de 91 MB",
+    "mac": "Intel y Apple Silicon · TAR.GZ de 103 MB · sin probar en un Mac real",
+    "linux": "x86_64 · TAR.GZ de 89 MB · sin probar en un equipo real",
+    "download": "Descargar",
+    "android": "Todavía no hay compilación.",
+    "pending": "Pendiente",
+    "vita": "Sin fecha.",
+    "checksums": "Sumas SHA-256 para comprobar la descarga",
+    "desktop.title": "Cliente para ordenador",
+    "desktop.body": "El juego móvil reconstruido para escritorio: ratón, rueda y teclado hacen de pantalla táctil.",
+    "multi.title": "Varios servidores",
+    "multi.body": "Al arrancar eliges a cuál conectarte. Cada servidor guarda su propia cuenta.",
+    "server.title": "Servidor propio",
+    "server.body": "Escrito en Python. Se puede ejecutar en Windows y trae scripts para macOS y Linux.",
+    "panel.title": "Panel de administración",
+    "panel.body": "Calendario de eventos, campañas, regalos y recompensas. Privado y protegido con clave; no se expone en el puerto público del juego.",
+    "server.info": "Para jugar hace falta un servidor además del cliente. El código del servidor, del panel y de los parches del port es público, con la guía para montar el tuyo. No incluye nada del juego.",
+    "server.link": "Ver el código en GitHub",
+    "disclaimer": "OpenLinkz es un proyecto no comercial hecho por fans. No está afiliado, patrocinado ni aprobado por Bandai Namco Entertainment ni por los titulares de Digimon. Digimon y Digimon Links son marcas de sus respectivos propietarios.",
+    "noassets": "Esta página no contiene imágenes, sonidos ni otros materiales del juego.",
+    "install.title": "Guía de instalación",
+    "install.intro": "Descarga el archivo correspondiente a tu sistema y descomprímelo.",
+    "install.windows": "ejecuta",
+    "install.mac": "ejecuta",
+    "install.linux": "da permiso de ejecución a",
+    "install.default": "Los clientes arrancan apuntando a",
+    "install.selector": "; el selector de servidores permite cambiarlo.",
+    "install.status": "Las versiones de macOS y Linux no se han probado en hardware real. Android y PS Vita todavía no están disponibles.",
+    "install.release": "Notas de la versión (acceso privado)",
+    "server.guide": "Para montar tu propio servidor necesitas Python 3.10 o superior y los datos de tu propia copia del juego. El código por sí solo no basta para jugar.",
+    "server.instructions": "Guía completa de instalación y configuración del servidor",
+    "install.existing": "Si vas a jugar en un servidor ya existente, elige en el selector la dirección que te facilite su operador. La dirección 127.0.0.1 es únicamente para un servidor en tu propio equipo.",
+    "server.setup.title": "Montar un servidor propio",
+    "server.setup.directory": "Desde la carpeta server/ del repositorio de código, sigue estos pasos:",
+    "server.setup.ports": "HTTP usa el puerto 8080; los sockets de chat, multijugador y coliseo usan 8090 y 8091. El servidor puede arrancar sin datos, pero el juego no será jugable hasta que aportes los recursos necesarios.",
+    "server.setup.resources": "Datos que debes aportar de tu copia del juego",
+    "server.setup.keys": "Claves del cliente",
+    "server.setup.master": "Tablas maestras",
+    "server.setup.recorded": "Respuestas grabadas",
+    "server.setup.assets": "Recursos del juego",
+    "server.setup.catalog": "Catálogo de APIs",
+    "server.setup.network": "Para alojarlo en internet, usa un proxy con TLS, configura DIGI_OAUTH=enforce y bloquea las rutas de administración del puerto público del juego. Consulta la guía completa para configurar datos, eventos y variables de entorno."
+  },
+  "en": {
+    "description": "A fan-made preservation project: a desktop client and independent server for Digimon Links.",
+    "language": "Language",
+    "back": "Back to top",
+    "home": "Home",
+    "notice": "Disclaimer",
+    "menu": "Main menu",
+    "dock": "Bottom menu",
+    "clients": "Clients",
+    "project": "Project",
+    "server": "Server",
+    "preview": "Version 0.1.0 preview",
+    "lead": "A fan project to bring Digimon Links back to life: a desktop client and independent server.",
+    "private": "Downloads are private: sign in to GitHub with an account invited to the repository. Without that invitation, GitHub returns a 404 error.",
+    "win": "64-bit · 91 MB ZIP",
+    "mac": "Intel and Apple Silicon · 103 MB TAR.GZ · not tested on a physical Mac",
+    "linux": "x86_64 · 89 MB TAR.GZ · not tested on physical hardware",
+    "download": "Download",
+    "android": "No build available yet.",
+    "pending": "Pending",
+    "vita": "No date announced.",
+    "checksums": "SHA-256 checksums to verify the download",
+    "desktop.title": "Desktop client",
+    "desktop.body": "The mobile game rebuilt for desktop: mouse, scroll wheel and keyboard replace the touchscreen.",
+    "multi.title": "Multiple servers",
+    "multi.body": "Choose which server to connect to at startup. Each server keeps its own account.",
+    "server.title": "Independent server",
+    "server.body": "Written in Python. It runs on Windows and includes scripts for macOS and Linux.",
+    "panel.title": "Administration panel",
+    "panel.body": "Event calendar, campaigns, gifts and rewards. Private and password-protected; it is not exposed on the game's public port.",
+    "server.info": "To play, you need a server as well as a client. The server, panel and port patch code is public, with a guide to setting up your own server. It does not include game content.",
+    "server.link": "View the code on GitHub",
+    "disclaimer": "OpenLinkz is a non-commercial fan project. It is not affiliated with, sponsored by or endorsed by Bandai Namco Entertainment or the Digimon rights holders. Digimon and Digimon Links are trademarks of their respective owners.",
+    "noassets": "This page contains no images, sounds or other game materials.",
+    "install.title": "Installation guide",
+    "install.intro": "Download the archive for your operating system and extract it.",
+    "install.windows": "run",
+    "install.mac": "run",
+    "install.linux": "make the following file executable",
+    "install.default": "The clients initially connect to",
+    "install.selector": "; you can change this using the server selector.",
+    "install.status": "The macOS and Linux versions have not been tested on physical hardware. Android and PS Vita are not yet available.",
+    "install.release": "Release notes (private access)",
+    "server.guide": "To set up your own server, you need Python 3.10 or later and data from your own copy of the game. The code alone is not enough to play.",
+    "server.instructions": "Full server installation and configuration guide",
+    "install.existing": "If you are joining an existing server, enter the address supplied by its operator in the server selector. The address 127.0.0.1 is only for a server running on your own computer.",
+    "server.setup.title": "Set up your own server",
+    "server.setup.directory": "From the server/ directory in the source repository, follow these steps:",
+    "server.setup.ports": "HTTP uses port 8080; chat, multiplayer and Coliseum sockets use ports 8090 and 8091. The server can start without game data, but the game will not be playable until you provide the necessary resources.",
+    "server.setup.resources": "Data to provide from your own copy of the game",
+    "server.setup.keys": "Client keys",
+    "server.setup.master": "Master data tables",
+    "server.setup.recorded": "Recorded responses",
+    "server.setup.assets": "Game resources",
+    "server.setup.catalog": "API catalog",
+    "server.setup.network": "For internet hosting, use a TLS proxy, set DIGI_OAUTH=enforce, and block administration routes on the game's public port. See the full guide for data, event and environment variable configuration."
+  },
+  "pt": {
+    "description": "Projeto de preservação criado por fãs: cliente para computador e servidor próprio para Digimon Links.",
+    "language": "Idioma",
+    "back": "Voltar ao topo",
+    "home": "Início",
+    "notice": "Aviso",
+    "menu": "Menu principal",
+    "dock": "Menu inferior",
+    "clients": "Clientes",
+    "project": "Projeto",
+    "server": "Servidor",
+    "preview": "Versão 0.1.0 preview",
+    "lead": "Um projeto de fãs para voltar a dar vida a Digimon Links: cliente para computador e servidor próprio.",
+    "private": "Os downloads são de acesso privado: inicia sessão no GitHub com uma conta convidada para o repositório. Sem esse convite, o GitHub apresenta um erro 404.",
+    "win": "64 bits · ZIP de 91 MB",
+    "mac": "Intel e Apple Silicon · TAR.GZ de 103 MB · sem testes num Mac físico",
+    "linux": "x86_64 · TAR.GZ de 89 MB · sem testes em equipamento físico",
+    "download": "Descarregar",
+    "android": "Ainda não existe uma compilação.",
+    "pending": "Pendente",
+    "vita": "Sem data anunciada.",
+    "checksums": "Somas SHA-256 para verificar o download",
+    "desktop.title": "Cliente para computador",
+    "desktop.body": "O jogo para dispositivos móveis reconstruído para computador: rato, roda e teclado substituem o ecrã tátil.",
+    "multi.title": "Vários servidores",
+    "multi.body": "Ao iniciar, escolhes a que servidor te ligar. Cada servidor guarda a sua própria conta.",
+    "server.title": "Servidor próprio",
+    "server.body": "Desenvolvido em Python. Pode ser executado no Windows e inclui scripts para macOS e Linux.",
+    "panel.title": "Painel de administração",
+    "panel.body": "Calendário de eventos, campanhas, ofertas e recompensas. Privado e protegido por palavra-passe; não está acessível na porta pública do jogo.",
+    "server.info": "Para jogar, é necessário um servidor além do cliente. O código do servidor, do painel e das alterações da versão para computador é público, com um guia para montar o teu servidor. Não inclui conteúdos do jogo.",
+    "server.link": "Ver o código no GitHub",
+    "disclaimer": "OpenLinkz é um projeto não comercial criado por fãs. Não está afiliado, patrocinado nem aprovado pela Bandai Namco Entertainment ou pelos titulares dos direitos de Digimon. Digimon e Digimon Links são marcas dos respetivos proprietários.",
+    "noassets": "Esta página não contém imagens, sons nem outros materiais do jogo.",
+    "install.title": "Guia de instalação",
+    "install.intro": "Descarrega o ficheiro correspondente ao teu sistema e descomprime-o.",
+    "install.windows": "executa",
+    "install.mac": "executa",
+    "install.linux": "dá permissão de execução a",
+    "install.default": "Inicialmente, os clientes ligam-se a",
+    "install.selector": "; podes alterar este endereço no seletor de servidores.",
+    "install.status": "As versões para macOS e Linux não foram testadas em equipamento físico. Android e PS Vita ainda não estão disponíveis.",
+    "install.release": "Notas da versão (acesso privado)",
+    "server.guide": "Para montar o teu próprio servidor, precisas de Python 3.10 ou superior e dos dados da tua própria cópia do jogo. O código, por si só, não é suficiente para jogar.",
+    "server.instructions": "Guia completo de instalação e configuração do servidor",
+    "install.existing": "Se vais jogar num servidor já existente, escolhe no seletor o endereço fornecido pelo respetivo operador. O endereço 127.0.0.1 destina-se apenas a um servidor no teu próprio computador.",
+    "server.setup.title": "Montar um servidor próprio",
+    "server.setup.directory": "Na pasta server/ do repositório de código, segue estes passos:",
+    "server.setup.ports": "O HTTP utiliza a porta 8080; os sockets de chat, multijogador e Coliseu utilizam as portas 8090 e 8091. O servidor pode arrancar sem dados do jogo, mas só será possível jogar quando forneceres os recursos necessários.",
+    "server.setup.resources": "Dados a fornecer a partir da tua própria cópia do jogo",
+    "server.setup.keys": "Chaves do cliente",
+    "server.setup.master": "Tabelas de dados principais",
+    "server.setup.recorded": "Respostas registadas",
+    "server.setup.assets": "Recursos do jogo",
+    "server.setup.catalog": "Catálogo de APIs",
+    "server.setup.network": "Para alojar o servidor na Internet, utiliza um proxy com TLS, configura DIGI_OAUTH=enforce e bloqueia as rotas de administração na porta pública do jogo. Consulta o guia completo para configurar dados, eventos e variáveis de ambiente."
+  }
+};
+const language = document.getElementById("language");
+const storageKey = "openlinkz-language";
+function available(value){return Object.prototype.hasOwnProperty.call(translations,value)}
+function fromBrowser(){
+  const preferences=navigator.languages?.length?navigator.languages:[navigator.language||"es"];
+  for(const entry of preferences){const code=entry.toLowerCase().split("-")[0];if(available(code))return code;}
+  return "es";
+}
+function applyLanguage(code){
+  if(!available(code))code="es";
+  const messages=translations[code];
+  document.documentElement.lang=code==="pt"?"pt-PT":code;
+  language.value=code;
+  document.querySelectorAll("[data-i18n]").forEach(node=>{node.textContent=messages[node.dataset.i18n]});
+  document.querySelectorAll("[data-i18n-aria]").forEach(node=>{node.setAttribute("aria-label",messages[node.dataset.i18nAria])});
+  document.querySelectorAll("[data-i18n-meta]").forEach(node=>{node.setAttribute("content",messages[node.dataset.i18nMeta])});
+}
+let saved=null;
+try{saved=localStorage.getItem(storageKey)}catch{}
+applyLanguage(saved&&available(saved)?saved:fromBrowser());
+language.addEventListener("change",()=>{applyLanguage(language.value);try{localStorage.setItem(storageKey,language.value)}catch{}});
+</script>
 </body>
 </html>
